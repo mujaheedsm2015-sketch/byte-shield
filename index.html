@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Byte Shield - Advanced Cybersecurity Solutions</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #0a0e27;
+            --secondary-dark: #1a1f3a;
+            --neon-blue: #00d4ff;
+            --neon-purple: #c033ff;
+            --neon-green: #00ff88;
+            --neon-pink: #ff006e;
+            --text-light: #e8f0f8;
+            --text-muted: #8fa3b8;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', 'Courier New', sans-serif;
+            background: var(--primary-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                repeating-linear-gradient(
+                    90deg,
+                    transparent,
+                    transparent 2px,
+                    rgba(0, 212, 255, 0.03) 2px,
+                    rgba(0, 212, 255, 0.03) 4px
+                ),
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 2px,
+                    rgba(192, 51, 255, 0.02) 2px,
+                    rgba(192, 51, 255, 0.02) 4px
+                );
+            z-index: -2;
+            animation: gridFlow 20s linear infinite;
+        }
+
+        @keyframes gridFlow {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(20px); }
+        }
+
+        /* Particle container */
+        #particleCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 14, 39, 0.85);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid rgba(0, 212, 255, 0.15);
+            transition: all 0.4s ease;
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.1);
+        }
+
+        nav.scrolled {
+            background: rgba(10, 14, 39, 0.95);
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2.5rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--neon-blue);
+            text-decoration: none;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 0 0 15px rgba(0, 212, 255, 0.5);
+            position: relative;
+        }
+
+        .logo::before {
+            content: '';
+            position: absolute;
+            left: -10px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 6px;
+            height: 6px;
+            background: var(--neon-green);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--neon-green);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            position: relative;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--neon-blue);
+            transition: width 0.3s ease;
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.6);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        nav a:hover {
+            color: var(--neon-blue);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2.5rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+            background: linear-gradient(135deg, rgba(10, 14, 39, 0.9) 0%, rgba(26, 31, 58, 0.9) 100%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(192, 51, 255, 0.1) 0%, transparent 50%);
+            z-index: 0;
+            animation: heroRadiant 6s ease-in-out infinite;
+        }
+
+        @keyframes heroRadiant {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 900px;
+            animation: slideDown 1.2s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { 
+                opacity: 0; 
+                transform: translateY(-50px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+
+        .hero h1 {
+            font-size: 6rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            color: var(--neon-blue);
+            letter-spacing: 3px;
+            text-shadow: 0 0 30px rgba(0, 212, 255, 0.6), 0 0 60px rgba(192, 51, 255, 0.3);
+            animation: glitch 3s ease-in-out infinite;
+        }
+
+        @keyframes glitch {
+            0%, 100% { text-shadow: 0 0 30px rgba(0, 212, 255, 0.6), 0 0 60px rgba(192, 51, 255, 0.3); }
+            50% { text-shadow: 0 0 20px rgba(0, 212, 255, 0.8), 0 0 50px rgba(0, 255, 136, 0.4); }
+        }
+
+        .hero .tagline {
+            font-size: 1.8rem;
+            color: var(--neon-green);
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+            animation: fadeInUp 1.5s ease-out 0.3s both;
+        }
+
+        .hero .description {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.8;
+            animation: fadeInUp 1.5s ease-out 0.5s both;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1.3rem 3.5rem;
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+            color: var(--primary-dark);
+            text-decoration: none;
+            font-weight: 800;
+            border-radius: 50px;
+            font-size: 1rem;
+            border: 2px solid var(--neon-blue);
+            cursor: pointer;
+            transition: all 0.4s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.5), inset 0 0 20px rgba(255, 255, 255, 0.1);
+            animation: fadeInUp 1.5s ease-out 0.7s both;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.3);
+            transition: left 0.5s ease;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 50px rgba(0, 212, 255, 0.8), 0 0 30px rgba(192, 51, 255, 0.4);
+        }
+
+        .typing-text {
+            min-height: 30px;
+            color: var(--neon-green);
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            margin: 1.5rem 0;
+        }
+
+        /* Sections */
+        section {
+            padding: 6rem 0;
+            opacity: 0;
+            transform: translateY(60px);
+            transition: all 1s ease-out;
+            position: relative;
+            background: linear-gradient(180deg, transparent, rgba(0, 212, 255, 0.02));
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        section h2 {
+            font-size: 4rem;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        section h2::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple), var(--neon-green));
+            margin: 1.5rem auto;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+        }
+
+        section .subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-bottom: 3rem;
+            letter-spacing: 1px;
+        }
+
+        /* About Section */
+        .about {
+            background: linear-gradient(180deg, transparent, rgba(192, 51, 255, 0.02));
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-box {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(192, 51, 255, 0.1));
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 15px;
+            padding: 3rem;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 212, 255, 0.1);
+        }
+
+        .about-box h3 {
+            font-size: 1.8rem;
+            color: var(--neon-blue);
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .about-box p {
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        .about-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(20px); }
+        }
+
+        /* Services */
+        .services {
+            background: linear-gradient(180deg, rgba(0, 212, 255, 0.02), transparent);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.08), rgba(192, 51, 255, 0.08));
+            border: 1px solid rgba(0, 212, 255, 0.15);
+            border-radius: 15px;
+            padding: 2.5rem;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent, rgba(0, 212, 255, 0.1));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: 0;
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 40px rgba(0, 212, 255, 0.4), inset 0 0 20px rgba(0, 212, 255, 0.1);
+        }
+
+        .service-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .service-card h3 {
+            font-size: 1.4rem;
+            color: var(--neon-blue);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Features */
+        .features {
+            background: linear-gradient(180deg, transparent, rgba(192, 51, 255, 0.02));
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 2rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .feature-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .feature-item h3 {
+            font-size: 1.3rem;
+            color: var(--neon-green);
+            margin-bottom: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .feature-item p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Dashboard Section */
+        .dashboard {
+            background: linear-gradient(180deg, rgba(0, 212, 255, 0.02), transparent);
+        }
+
+        .dashboard-container {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(192, 51, 255, 0.1));
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 20px;
+            padding: 3rem;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 212, 255, 0.15);
+            margin-top: 3rem;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(0, 212, 255, 0.2);
+        }
+
+        .dashboard-title {
+            font-size: 1.5rem;
+            color: var(--neon-blue);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--neon-green);
+            font-weight: 700;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            background: var(--neon-green);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--neon-green);
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .dashboard-stat {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(0, 255, 136, 0.05));
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            color: var(--neon-blue);
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 10px rgba(0, 212, 255, 0.4);
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .activity-log {
+            margin-top: 2rem;
+            background: rgba(10, 14, 39, 0.5);
+            border-radius: 10px;
+            padding: 1.5rem;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .log-entry {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(0, 212, 255, 0.1);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .log-entry:last-child {
+            border-bottom: none;
+        }
+
+        .log-status {
+            color: var(--neon-green);
+            font-weight: 600;
+        }
+
+        .activity-log::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .activity-log::-webkit-scrollbar-track {
+            background: rgba(0, 212, 255, 0.05);
+            border-radius: 10px;
+        }
+
+        .activity-log::-webkit-scrollbar-thumb {
+            background: rgba(0, 212, 255, 0.3);
+            border-radius: 10px;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: linear-gradient(180deg, transparent, rgba(192, 51, 255, 0.02));
+        }
+
+        .testimonials-container {
+            position: relative;
+            margin-top: 3rem;
+        }
+
+        .testimonial-card {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.08), rgba(192, 51, 255, 0.08));
+            border: 1px solid rgba(0, 212, 255, 0.15);
+            border-radius: 15px;
+            padding: 2.5rem;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            opacity: 0;
+            transform: translateX(100%);
+            transition: all 0.6s ease;
+            position: absolute;
+            width: 100%;
+        }
+
+        .testimonial-card.active {
+            opacity: 1;
+            transform: translateX(0);
+            position: relative;
+        }
+
+        .testimonial-text {
+            color: var(--text-light);
+            font-size: 1.05rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            color: var(--neon-blue);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .testimonial-role {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .testimonial-nav {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 3rem;
+        }
+
+        .nav-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(0, 212, 255, 0.3);
+            border: 2px solid var(--neon-blue);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-dot.active {
+            background: var(--neon-blue);
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.6);
+        }
+
+        /* Contact Section */
+        .contact {
+            background: linear-gradient(180deg, rgba(0, 212, 255, 0.02), transparent);
+        }
+
+        .contact-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(192, 51, 255, 0.1));
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 20px;
+            padding: 3rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            color: var(--neon-blue);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            background: rgba(10, 14, 39, 0.6);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 8px;
+            padding: 1rem;
+            color: var(--text-light);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+            background: rgba(10, 14, 39, 0.8);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .submit-btn {
+            padding: 1.2rem;
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+            border: 2px solid var(--neon-blue);
+            color: var(--primary-dark);
+            border-radius: 8px;
+            font-weight: 800;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.4s ease;
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 50px rgba(0, 212, 255, 0.8);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(180deg, rgba(26, 31, 58, 0.8), rgba(10, 14, 39, 0.95));
+            border-top: 1px solid rgba(0, 212, 255, 0.15);
+            padding: 3rem 0;
+            color: var(--text-muted);
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--neon-blue);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-section a {
+            display: block;
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-bottom: 0.8rem;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .footer-section a:hover {
+            color: var(--neon-blue);
+            transform: translateX(5px);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 50%;
+            color: var(--neon-blue);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: var(--neon-blue);
+            color: var(--primary-dark);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.6);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(0, 212, 255, 0.1);
+            font-size: 0.85rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+
+            section h2 {
+                font-size: 2.5rem;
+            }
+
+            .about-content,
+            .newsletter-form {
+                grid-template-columns: 1fr;
+            }
+
+            .services-grid,
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Particle Canvas -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">Byte Shield</a>
+            <ul>
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#dashboard">Dashboard</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <h1>BYTE SHIELD</h1>
+            <p class="tagline">Defending Your Digital World</p>
+            <div class="typing-text" id="typingText"></div>
+            <p class="description">
+                Enterprise-grade cybersecurity solutions protecting your business, data, and digital assets 
+                from advanced threats with AI-powered intelligence and 24/7 monitoring.
+            </p>
+            <button class="cta-button" onclick="document.getElementById('services').scrollIntoView({behavior: 'smooth'})">
+                Get Protected
+            </button>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about section container">
+        <h2>About Byte Shield</h2>
+        <p class="subtitle">Protecting Tomorrow's Threats Today</p>
+
+        <div class="about-content">
+            <div class="about-box">
+                <div class="about-icon">🛡️</div>
+                <h3>Our Mission</h3>
+                <p>
+                    We are committed to protecting organizations and individuals from cyber threats through 
+                    innovative security solutions. Our mission is to make advanced cybersecurity accessible and 
+                    effective for businesses of all sizes.
+                </p>
+                <p>
+                    We believe that in the digital age, security should be proactive, intelligent, and continuous. 
+                    Our team of experts works tirelessly to stay ahead of emerging threats and protect what matters most.
+                </p>
+            </div>
+
+            <div class="about-box">
+                <div class="about-icon">🌍</div>
+                <h3>Our Vision</h3>
+                <p>
+                    A secure digital future where businesses thrive without fear of cyber threats. We envision a world 
+                    where advanced security is the standard, not the exception.
+                </p>
+                <p>
+                    Through continuous innovation, artificial intelligence, and human expertise, we're building the 
+                    cybersecurity infrastructure that the world needs. Trust, transparency, and technology drive everything we do.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services section container">
+        <h2>Our Services</h2>
+        <p class="subtitle">Comprehensive Security Solutions</p>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🔐</div>
+                <h3>Network Security</h3>
+                <p>Advanced firewall protection, intrusion detection, and network monitoring with real-time threat analysis and automated response systems.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">💾</div>
+                <h3>Data Protection</h3>
+                <p>Enterprise data encryption, backup solutions, and DLP systems ensuring your sensitive information stays secure and compliant.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🔍</div>
+                <h3>Ethical Hacking</h3>
+                <p>Comprehensive penetration testing and vulnerability assessments to identify and fix security weaknesses before attackers do.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">⚠️</div>
+                <h3>Threat Detection</h3>
+                <p>AI-powered threat intelligence platform detecting unknown threats in real-time with advanced behavioral analysis and anomaly detection.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">☁️</div>
+                <h3>Cloud Security</h3>
+                <p>Secure cloud infrastructure management, compliance monitoring, and multi-cloud protection for hybrid environments.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">👤</div>
+                <h3>Identity Management</h3>
+                <p>Zero-trust architecture, multi-factor authentication, and SSO solutions for secure access control and user management.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features section container">
+        <h2>Core Features</h2>
+        <p class="subtitle">Powered by Advanced Technology</p>
+
+        <div class="features-grid">
+            <div class="feature-item">
+                <div class="feature-icon">🤖</div>
+                <h3>AI-Powered Protection</h3>
+                <p>Machine learning algorithms continuously learn and adapt to emerging threats, providing predictive defense mechanisms.</p>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon">📊</div>
+                <h3>Real-Time Monitoring</h3>
+                <p>Live threat dashboards with 24/7 monitoring, instant alerts, and comprehensive reporting on all security events.</p>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon">🔔</div>
+                <h3>24/7 Response</h3>
+                <p>Always-on security operations center with expert human analysts backed by intelligent automation for rapid response.</p>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon">🔒</div>
+                <h3>Advanced Encryption</h3>
+                <p>Military-grade encryption standards protecting data at rest and in transit with end-to-end security protocols.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="dashboard section container">
+        <h2>Security Dashboard</h2>
+        <p class="subtitle">Real-Time Threat Intelligence</p>
+
+        <div class="dashboard-container">
+            <div class="dashboard-header">
+                <div class="dashboard-title">🛡️ System Status</div>
+                <div class="status-indicator">
+                    <div class="status-dot"></div>
+                    All Systems Secure
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="dashboard-stat">
+                    <div class="stat-value">2,847</div>
+                    <div class="stat-label">Threats Blocked</div>
+                </div>
+                <div class="dashboard-stat">
+                    <div class="stat-value">99.9%</div>
+                    <div class="stat-label">Uptime SLA</div>
+                </div>
+                <div class="dashboard-stat">
+                    <div class="stat-value">156</div>
+                    <div class="stat-label">Vulnerabilities Patched</div>
+                </div>
+                <div class="dashboard-stat">
+                    <div class="stat-value">2.3s</div>
+                    <div class="stat-label">Avg Response Time</div>
+                </div>
+            </div>
+
+            <div class="activity-log">
+                <div class="log-entry">
+                    <span>14:32 - Suspicious login attempt detected</span>
+                    <span class="log-status">BLOCKED</span>
+                </div>
+                <div class="log-entry">
+                    <span>14:28 - Malware signature updated</span>
+                    <span class="log-status">SUCCESS</span>
+                </div>
+                <div class="log-entry">
+                    <span>14:15 - DDoS attack mitigated</span>
+                    <span class="log-status">NEUTRALIZED</span>
+                </div>
+                <div class="log-entry">
+                    <span>13:52 - Vulnerability scan completed</span>
+                    <span class="log-status">CLEAN</span>
+                </div>
+                <div class="log-entry">
+                    <span>13:30 - SSL certificate renewed</span>
+                    <span class="log-status">ACTIVE</span>
+                </div>
+                <div class="log-entry">
+                    <span>13:15 - Backup completed successfully</span>
+                    <span class="log-status">SUCCESS</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials section container">
+        <h2>What Our Clients Say</h2>
+        <p class="subtitle">Trusted by Industry Leaders</p>
+
+        <div class="testimonials-container">
+            <div class="testimonial-card active">
+                <div class="testimonial-text">
+                    "Byte Shield transformed our security posture. Their AI-powered threat detection caught 
+                    a sophisticated attack that our previous solution missed. Absolutely impressed with the 
+                    professionalism and expertise of their team."
+                </div>
+                <div class="testimonial-author">Alex Rodriguez</div>
+                <div class="testimonial-role">CTO, Fortune 500 Tech Company</div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-text">
+                    "The 24/7 monitoring and instant response capabilities have given us peace of mind. 
+                    We went from reactive security to proactive threat prevention. Byte Shield is the partner 
+                    every growing business needs."
+                </div>
+                <div class="testimonial-author">Sarah Chen</div>
+                <div class="testimonial-role">CEO, Financial Services Firm</div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-text">
+                    "Implementation was seamless, and the ROI was immediate. Not only did Byte Shield reduce 
+                    our security incidents by 87%, but they also helped us achieve compliance across multiple 
+                    regulations. Exceptional value and service."
+                </div>
+                <div class="testimonial-author">Michael Thompson</div>
+                <div class="testimonial-role">Security Director, Healthcare Network</div>
+            </div>
+        </div>
+
+        <div class="testimonial-nav">
+            <div class="nav-dot active" onclick="toggleTestimonial(0)"></div>
+            <div class="nav-dot" onclick="toggleTestimonial(1)"></div>
+            <div class="nav-dot" onclick="toggleTestimonial(2)"></div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact section container">
+        <h2>Secure Your Future</h2>
+        <p class="subtitle">Get in Touch with Our Security Experts</p>
+
+        <div class="contact-container">
+            <p style="text-align: center; color: var(--text-muted); margin-bottom: 1.5rem;">
+                Ready to transform your security? Our team is ready to discuss your cybersecurity needs.
+            </p>
+            <form class="contact-form" onsubmit="handleContactSubmit(event)">
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" required placeholder="Your name">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" required placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea required placeholder="Tell us about your security needs..."></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Send Secure Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Byte Shield</h3>
+                    <p style="margin-bottom: 1rem; color: var(--text-muted); font-size: 0.9rem;">
+                        Enterprise cybersecurity solutions defending organizations worldwide against digital threats.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link" title="LinkedIn">in</a>
+                        <a href="#" class="social-link" title="Twitter">𝕏</a>
+                        <a href="#" class="social-link" title="Facebook">f</a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <a href="#about">About Us</a>
+                    <a href="#services">Services</a>
+                    <a href="#features">Features</a>
+                    <a href="#dashboard">Dashboard</a>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Resources</h3>
+                    <a href="#">Security Blog</a>
+                    <a href="#">Threat Reports</a>
+                    <a href="#">Case Studies</a>
+                    <a href="#">Documentation</a>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Legal</h3>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Security</a>
+                    <a href="#">Compliance</a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 Byte Shield. All rights reserved. | Defending Digital Futures</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Particle animation
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let particles = [];
+        const particleCount = 50;
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedX = Math.random() * 1 - 0.5;
+                this.speedY = Math.random() * 1 - 0.5;
+                this.color = Math.random() > 0.5 ? 'rgba(0, 212, 255, 0.5)' : 'rgba(192, 51, 255, 0.3)';
+            }
+
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+
+                if (this.x > canvas.width) this.x = 0;
+                if (this.x < 0) this.x = canvas.width;
+                if (this.y > canvas.height) this.y = 0;
+                if (this.y < 0) this.y = canvas.height;
+            }
+
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            for (let particle of particles) {
+                particle.update();
+                particle.draw();
+            }
+
+            requestAnimationFrame(animateParticles);
+        }
+
+        initParticles();
+        animateParticles();
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        // Typing effect
+        const typingTexts = [
+            "Advanced Threat Detection",
+            "AI-Powered Security",
+            "24/7 Real-Time Monitoring",
+            "Enterprise Protection"
+        ];
+
+        let textIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+
+        function typeEffect() {
+            const typingElement = document.getElementById('typingText');
+            const currentText = typingTexts[textIndex];
+
+            if (!isDeleting) {
+                typingElement.textContent = currentText.slice(0, charIndex + 1);
+                charIndex++;
+
+                if (charIndex === currentText.length) {
+                    isDeleting = true;
+                    setTimeout(typeEffect, 2000);
+                    return;
+                }
+            } else {
+                typingElement.textContent = currentText.slice(0, charIndex - 1);
+                charIndex--;
+
+                if (charIndex === 0) {
+                    isDeleting = false;
+                    textIndex = (textIndex + 1) % typingTexts.length;
+                }
+            }
+
+            setTimeout(typeEffect, isDeleting ? 50 : 100);
+        }
+
+        typeEffect();
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scroll navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Reveal sections on scroll
+        function revealOnScroll() {
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                const scrollPosition = window.pageYOffset + window.innerHeight;
+
+                if (scrollPosition > sectionTop + 100) {
+                    section.classList.add('visible');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll();
+
+        // Testimonials slider
+        let currentTestimonial = 0;
+        const testimonialCards = document.querySelectorAll('.testimonial-card');
+        const navDots = document.querySelectorAll('.nav-dot');
+
+        function toggleTestimonial(index) {
+            testimonialCards.forEach(card => card.classList.remove('active'));
+            navDots.forEach(dot => dot.classList.remove('active'));
+
+            testimonialCards[index].classList.add('active');
+            navDots[index].classList.add('active');
+            currentTestimonial = index;
+        }
+
+        setInterval(() => {
+            currentTestimonial = (currentTestimonial + 1) % testimonialCards.length;
+            toggleTestimonial(currentTestimonial);
+        }, 6000);
+
+        // Contact form submission
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            const form = e.target;
+            const name = form.querySelector('input[type="text"]').value;
+            const email = form.querySelector('input[type="email"]').value;
+
+            alert(`Thank you, ${name}! We've received your message and will contact you at ${email} soon.`);
+            form.reset();
+        }
+    </script>
+</body>
+</html>
